@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disable Right-Click</title>
+    <script>
+        // JavaScript to disable right-click
+        document.addEventListener("contextmenu", function(event) {
+            alert("Right-click is disabled on this page.");
+            event.preventDefault();
+        });
+    </script>
+</head>
+<script>
+function changeImage() {
+  var image = document.getElementById('myImage');
+  if (image.src.match("bulbon")) {
+    image.src = "pic_bulboff.gif";
+  } else {
+    image.src = "pic_bulbon.gif";
+  }
+}
+</script>
+
+<body>
+    <h2>Right-Click Disabled</h2>
+    <p>Try right-clicking anywhere on this page.</p>
+</body>
+</html>
