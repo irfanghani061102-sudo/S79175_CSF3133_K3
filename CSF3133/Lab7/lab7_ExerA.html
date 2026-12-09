@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>EcoKampus Volunteer Day</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    .banner { position: relative; }
+    .banner img { width: 100%; height: 300px; object-fit: cover; }
+    .banner-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      background-color: rgba(0, 0, 0, 0.55);
+      padding: 10px 20px;
+    }
+    .slide { display: none; }
+    .slide img { width: 100%; height: 250px; object-fit: cover; }
+    .progress-container { background: #e0e0e0; height: 20px; }
+    .progress-bar { background: #4caf50; height: 100%; width: 0%; }
+    .content { display: none; padding: 10px; background: #f1f1f1; }
+  </style>
+</head>
+<body>
+  <!--
+    Error 1 (Line 8): .banner used "position: static", preventing .banner-text from positioning relative to the banner. Changed to "position: relative".
+    Error 2 (Lines 10-12): .banner-text had broken CSS syntax ("color: left: 50%; white;" and solid "rgb(0, 0, 0)"). Fixed property order/values and used semi-transparent rgba().
+    Error 3 (Line 16): .progress-bar used "width: 0" without a unit. Changed to "width: 0%".
+    Error 4 (Line 37): getElementsByClassName("slides") used the wrong class name; changed to "slide".
+    Error 5 (Lines 40-42): slideIndex incremented before indexing with 1-based wrap-around, skipping index 0 and going out of bounds. Fixed using a 0-based index with wrap-around.
+    Error 6 (Line 43): setTimeout(showSlides(), 3000) invoked showSlides() immediately instead of passing a function reference. Changed to setTimeout(showSlides, 3000).
+    Error 7 (Line 47): getElementById("Join") had a capital "J" instead of matching id="join". Changed to "join".
+    Error 8 (Line 50): .style.width = progress lacked "%" unit. Changed to progress + "%".
+    Error 9 (Line 55): document.querySelector("collapsible") missed the leading dot for the class selector. Changed to ".collapsible".
+    Error 10 (Line 57): if (panel.style.display = "block") used assignment (=) instead of comparison (===). Changed to strict equality check.
+  -->
+
+  <div class="banner">
+    <img src="banner.png" alt="Students cleaning the beach">
+    <h1 class="banner-text">EcoKampus Volunteer Day</h1>
+  </div>
+  <div class="slide"><img src="photo1.jpg" alt="Beach clean-up"></div>
+  <div class="slide"><img src="photo2.jpg" alt="Tree planting"></div>
+  <div class="slide"><img src="photo3.jpg" alt="Recycling booth"></div>
+  <h2>Volunteer Registration Progress</h2>
+  <div class="progress-container">
+    <div class="progress-bar" id="bar"></div>
+  </div>
+  <button id="join">Join as Volunteer</button>
+  <h2>Frequently Asked Questions</h2>
+  <button class="collapsible">Who can join?</button>
+  <div class="content"><p>All UMT students are welcome.</p></div>
+
+  <script>
+    let slideIndex = 0;
+
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      if (slides.length === 0) return;
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].style.display = "block";
+
+      setTimeout(showSlides, 3000);
+    }
+
+    showSlides();
+
+    let progress = 0;
+    document.getElementById("join").addEventListener("click", function () {
+      if (progress < 100) {
+        progress += 10;
+        document.getElementById("bar").style.width = progress + "%";
+      }
+    });
+
+    const btn = document.querySelector(".collapsible");
+    const panel = document.querySelector(".content");
+    btn.addEventListener("click", function () {
+      if (panel.style.display === "block") {
+        panel.style.display = "none";
+      } else {
+        panel.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
